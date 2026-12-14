@@ -6,6 +6,7 @@ import { budget, total } from "./core/compras.js";
 import { ic } from "./core/icones.js";
 import { allProds } from "./core/produtos.js";
 import { $, curYm, esc, eur } from "./core/util.js";
+import { AMBIENTE } from "./ambiente.js";
 import { ligarDados } from "./dados/armazenamento.js";
 import { ligarIA } from "./ia/ia.js";
 import { renderList } from "./vistas/lista.js";
@@ -47,6 +48,10 @@ $("chip").onclick = () => {
 
 $("lojas").innerHTML = LOJAS.map((l) => `<option value="${esc(l)}">`).join("");
 document.querySelectorAll("[data-ic]").forEach((el) => el.insertAdjacentHTML("afterbegin", ic(el.dataset.ic)));
+if (AMBIENTE === "dev") {
+  document.body.classList.add("amb-dev");
+  document.title = "[TESTE] " + document.title;
+}
 resetForm();
 route();
 

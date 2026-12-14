@@ -148,3 +148,15 @@ details.cat summary .ic {
     transition: none !important;
   }
 }
+
+/* Site de teste (branch dev): faixa amarela no topo para nunca se confundir com o oficial */
+body.amb-dev::before {
+  content: "AMBIENTE DE TESTE · branch dev · dados separados do site oficial";
+  display: block;
+  background: var(--sun);
+  color: #22260f;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 8px;
+}

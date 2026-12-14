@@ -12,8 +12,10 @@ import { cleanCompra } from "../core/compras.js";
 import { cleanProd } from "../core/produtos.js";
 import { cleanPlan } from "../core/plano.js";
 import { $, newId } from "../core/util.js";
+import { AMBIENTE } from "../ambiente.js";
 
-const LK = "compras-casa-v2";
+// O site de teste usa outra chave para não misturar dados com o site oficial (mesmo domínio).
+const LK = AMBIENTE === "dev" ? "compras-casa-dev-v2" : "compras-casa-v2";
 
 export function saveLocal() {
   if (!rt.local) return;
