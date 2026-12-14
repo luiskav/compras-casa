@@ -39,7 +39,7 @@ antes da Fase 3, decidir se cria uma chave do Claude de desenvolvimento com limi
 
 Pôr o ambiente a funcionar, perceber o que já está feito e praticar o fluxo de trabalho com tarefas pequenas.
 
-### 0.1 Preparar o ambiente de desenvolvimento — 2 h
+### 0.1 Preparar o ambiente de desenvolvimento — 2 h · issue #1
 
 Abrir o repositório num Codespace (ou no computador), instalar com `npm ci`, correr `npm start` e `npm run check`.
 
@@ -49,7 +49,7 @@ Abrir o repositório num Codespace (ou no computador), instalar com `npm ci`, co
 
 **Documentação:** Acrescentar ao README qualquer passo de instalação que faltasse
 
-### 0.2 Ler o código e desenhar o mapa dos módulos — 4 h
+### 0.2 Ler o código e desenhar o mapa dos módulos — 4 h · issue #2
 
 Ler `docs/ARQUITETURA.md` e todos os ficheiros em `js/`. Seguir no código o que acontece quando se toca num produto e quando se regista uma compra.
 
@@ -59,7 +59,7 @@ Ler `docs/ARQUITETURA.md` e todos os ficheiros em `js/`. Seguir no código o que
 
 **Documentação:** docs/ARQUITETURA.md · **Depende de:** 0.1
 
-### 0.3 Primeiro Pull Request: juntar o nome ao CONTRIBUTORS.md — 1 h
+### 0.3 Primeiro Pull Request: juntar o nome ao CONTRIBUTORS.md — 1 h · issue #3
 
 Praticar o fluxo completo: branch a partir do `dev`, commit, PR para `dev`, revisão, merge.
 
@@ -69,7 +69,7 @@ Praticar o fluxo completo: branch a partir do `dev`, commit, PR para `dev`, revi
 
 **Documentação:** CONTRIBUTORS.md · **Depende de:** 0.1
 
-### 0.4 Testar a app como utilizador e abrir issues de erros e melhorias — 3 h
+### 0.4 Testar a app como utilizador e abrir issues de erros e melhorias — 3 h · issue #4
 
 Usar a app durante uma ida às compras (ou simulada) no telemóvel: lista, carrinho, registo à mão, orçamento, refeições.
 
@@ -79,7 +79,7 @@ Usar a app durante uma ida às compras (ou simulada) no telemóvel: lista, carri
 
 **Depende de:** 0.1
 
-### 0.5 Testes para os ingredientes do plano e para as receitas — 4 h
+### 0.5 Testes para os ingredientes do plano e para as receitas — 4 h · issue #5
 
 Escrever testes unitários para `ingredientesDoPlano` (soma de quantidades, receitas compradas ignoradas, ordem por categoria) e para `recHtml` (escala das quantidades). Pode ser preciso mover a lógica pura para `js/core/` para a testar sem DOM.
 
@@ -93,7 +93,7 @@ Escrever testes unitários para `ingredientesDoPlano` (soma de quantidades, rece
 
 Tornar o código mais seguro de alterar antes das mudanças grandes: testes de ponta a ponta, erros conhecidos, acessibilidade e cópias de segurança.
 
-### 1.1 Testes de ponta a ponta com Playwright no CI — 8 h
+### 1.1 Testes de ponta a ponta com Playwright no CI — 8 h · issue #6
 
 Configurar Playwright e escrever testes do fluxo principal no navegador: adicionar produto → carrinho → registar à mão → ver o talão no Orçamento; marcar refeição como 'fora'; pessoas por refeição. Correr no `ci.yml` em largura de telemóvel.
 
@@ -104,7 +104,7 @@ Configurar Playwright e escrever testes do fluxo principal no navegador: adicion
 
 **Documentação:** README.md (comando novo); CONTRIBUTING.md (quando correr); docs/DEPLOY.md · **Depende de:** 0.5
 
-### 1.2 A data de hoje não muda depois da meia-noite — 2 h
+### 1.2 A data de hoje não muda depois da meia-noite — 2 h · issue #7
 
 `today`/`curYm` são calculados uma vez ao abrir a página. Se a app ficar aberta de um dia para o outro, o talão e a data por omissão ficam errados. Recalcular quando a página volta a ficar visível (`visibilitychange`) e redesenhar.
 
@@ -114,7 +114,7 @@ Configurar Playwright e escrever testes do fluxo principal no navegador: adicion
 
 **Documentação:** docs/ARQUITETURA.md (remover das limitações) · **Depende de:** 1.1
 
-### 1.3 Reativar a vista Preços — 4 h
+### 1.3 Reativar a vista Preços — 4 h · issue #8
 
 A vista `v-precos` existe mas não tem separador nem rota. Decidir com o Luis onde fica (4.º separador ou botão no Orçamento), ligar a rota `#precos` e garantir que a tabela funciona bem no telemóvel (classe `stack`).
 
@@ -124,7 +124,7 @@ A vista `v-precos` existe mas não tem separador nem rota. Decidir com o Luis on
 
 **Documentação:** README.md (tabela de separadores); docs/ARQUITETURA.md · **Depende de:** 1.1
 
-### 1.4 Cópia de segurança: exportar e importar os dados — 4 h
+### 1.4 Cópia de segurança: exportar e importar os dados — 4 h · issue #9
 
 No modo local, limpar o navegador apaga tudo. Acrescentar no Orçamento 'Exportar cópia (JSON)' e 'Importar cópia', com validação (`clean*`) e confirmação antes de substituir.
 
@@ -135,7 +135,7 @@ No modo local, limpar o navegador apaga tudo. Acrescentar no Orçamento 'Exporta
 
 **Documentação:** docs/DADOS.md (formato do ficheiro); README.md · **Depende de:** 1.1
 
-### 1.5 Acessibilidade: folha inferior, teclado e contraste — 6 h
+### 1.5 Acessibilidade: folha inferior, teclado e contraste — 6 h · issue #10
 
 Auditoria com Lighthouse e axe. A folha inferior deve prender o foco, fechar com Esc e devolver o foco ao botão que a abriu; avisos (`toast`) anunciados por leitor de ecrã (`aria-live`); verificar contrastes nos temas claro e escuro.
 
@@ -146,7 +146,7 @@ Auditoria com Lighthouse e axe. A folha inferior deve prender o foco, fechar com
 
 **Documentação:** CONTRIBUTING.md (regras de acessibilidade) · **Depende de:** 1.1
 
-### 1.6 Tirar os estilos escritos no JavaScript para o CSS — 4 h
+### 1.6 Tirar os estilos escritos no JavaScript para o CSS — 4 h · issue #11
 
 Muitos `style="…"` estão dentro do HTML gerado nas vistas. Passá-los para classes nos ficheiros `css/`, sem mudar o aspeto.
 
@@ -160,7 +160,7 @@ Muitos `style="…"` estão dentro do HTML gerado nas vistas. Passá-los para cl
 
 Sair do localStorage: dados na nuvem, por casa, com contas de utilizador, em tempo real entre os telemóveis da família.
 
-### 2.1 Desenhar o modelo de dados em SQL — 5 h
+### 2.1 Desenhar o modelo de dados em SQL — 5 h · issue #12
 
 Criar `supabase/01_schema.sql` com `casas`, `membros`, `produtos`, `compras`, `orcamentos`, `planos` (com `casa_id` em todas), a partir de `docs/DADOS.md`. Desenvolver no projeto Supabase gratuito do próprio estagiário.
 
@@ -171,7 +171,7 @@ Criar `supabase/01_schema.sql` com `casas`, `membros`, `produtos`, `compras`, `o
 
 **Documentação:** docs/DADOS.md; docs/DEPLOY.md (como aplicar migrações) · **Depende de:** 0.2
 
-### 2.2 Segurança por casa (RLS) e testes SQL — 5 h
+### 2.2 Segurança por casa (RLS) e testes SQL — 5 h · issue #13
 
 `supabase/02_rls.sql`: cada utilizador só lê e escreve dados das casas de que é membro. Testes SQL que provam que um utilizador não vê a casa de outro.
 
@@ -182,7 +182,7 @@ Criar `supabase/01_schema.sql` com `casas`, `membros`, `produtos`, `compras`, `o
 
 **Documentação:** docs/DADOS.md (regras) · **Depende de:** 2.1
 
-### 2.3 Contas: entrar por email (link mágico) — 6 h
+### 2.3 Contas: entrar por email (link mágico) — 6 h · issue #14
 
 Ecrã de entrada com `supabase-js` (importado de CDN como módulo ES, sem build), sessão guardada, botão 'Sair'. Sem sessão, a app continua a funcionar em modo local.
 
@@ -192,7 +192,7 @@ Ecrã de entrada com `supabase-js` (importado de CDN como módulo ES, sem build)
 
 **Documentação:** README.md; docs/ARQUITETURA.md; docs/ACESSO_ESTAGIARIO.md (se mudar algo) · **Depende de:** 2.2
 
-### 2.4 Adaptador Supabase na camada de dados — 10 h
+### 2.4 Adaptador Supabase na camada de dados — 10 h · issue #15
 
 Implementar o modo Supabase com as mesmas funções de `js/dados/armazenamento.js` (ver ARQUITETURA, 'Modos de dados'), escolhido no arranque quando há sessão. As vistas não devem mudar.
 
@@ -203,7 +203,7 @@ Implementar o modo Supabase com as mesmas funções de `js/dados/armazenamento.j
 
 **Documentação:** docs/ARQUITETURA.md; docs/DADOS.md · **Depende de:** 2.3
 
-### 2.5 Tempo real entre telemóveis — 4 h
+### 2.5 Tempo real entre telemóveis — 4 h · issue #16
 
 Com Supabase Realtime, um produto posto no carrinho num telemóvel aparece no outro em segundos.
 
@@ -213,7 +213,7 @@ Com Supabase Realtime, um produto posto no carrinho num telemóvel aparece no ou
 
 **Documentação:** docs/ARQUITETURA.md · **Depende de:** 2.4
 
-### 2.6 Convidar membros para a casa — 5 h
+### 2.6 Convidar membros para a casa — 5 h · issue #17
 
 Gerar um código/link de convite; quem entra com ele passa a membro da casa. O dono pode remover membros.
 
@@ -224,7 +224,7 @@ Gerar um código/link de convite; quem entra com ele passa a membro da casa. O d
 
 **Documentação:** README.md; docs/DADOS.md · **Depende de:** 2.4
 
-### 2.7 Passar os dados locais para a conta — 3 h
+### 2.7 Passar os dados locais para a conta — 3 h · issue #18
 
 Na primeira entrada, se houver dados no localStorage, oferecer 'Passar estes dados para a casa'.
 
@@ -234,7 +234,7 @@ Na primeira entrada, se houver dados no localStorage, oferecer 'Passar estes dad
 
 **Documentação:** docs/DADOS.md · **Depende de:** 2.4
 
-### 2.8 Sem rede no supermercado: fila de alterações — 2 h
+### 2.8 Sem rede no supermercado: fila de alterações — 2 h · issue #19
 
 No supermercado a rede falha. Guardar as alterações numa fila local e enviá-las quando a ligação voltar; indicador 'sem rede' no cabeçalho.
 
@@ -248,7 +248,7 @@ No supermercado a rede falha. Guardar as alterações numa fila local e enviá-l
 
 Pôr a leitura de recibos e as receitas a funcionar fora do Claude, com a chave da API guardada no servidor e custos controlados.
 
-### 3.1 Edge Function `ia` com a chave no servidor — 8 h
+### 3.1 Edge Function `ia` com a chave no servidor — 8 h · issue #20
 
 Função no Supabase que recebe o prompt (e imagem), chama a API do Claude com a chave guardada nos segredos e devolve JSON. Só utilizadores com sessão; limite de pedidos por casa e por dia.
 
@@ -259,7 +259,7 @@ Função no Supabase que recebe o prompt (e imagem), chama a API do Claude com a
 
 **Documentação:** docs/ARQUITETURA.md (secção IA); docs/DEPLOY.md (como publicar a função e definir o segredo) · **Depende de:** 2.3
 
-### 3.2 Ligar a app à Edge Function — 4 h
+### 3.2 Ligar a app à Edge Function — 4 h · issue #21
 
 Criar em `js/ia/` um objeto com a mesma interface de `rt.sample` (`json(prompt, {images, signal, onText})`, `limits()`), usado quando não se está dentro do Claude.
 
@@ -270,7 +270,7 @@ Criar em `js/ia/` um objeto com a mesma interface de `rt.sample` (`json(prompt, 
 
 **Documentação:** docs/ARQUITETURA.md · **Depende de:** 3.1
 
-### 3.3 Reduzir a fotografia do recibo antes de enviar — 3 h
+### 3.3 Reduzir a fotografia do recibo antes de enviar — 3 h · issue #22
 
 Redimensionar e comprimir no navegador (canvas) para ~1600 px e JPEG, para ser mais rápido e barato.
 
@@ -280,7 +280,7 @@ Redimensionar e comprimir no navegador (canvas) para ~1600 px e JPEG, para ser m
 
 **Depende de:** 3.2
 
-### 3.4 Modo de teste sem rede para a IA — 4 h
+### 3.4 Modo de teste sem rede para a IA — 4 h · issue #23
 
 Respostas guardadas (`tests/fixtures/ia/*.json`) usadas no CI e em desenvolvimento, para testar recibos e planos sem gastar nem precisar de chave.
 
@@ -290,7 +290,7 @@ Respostas guardadas (`tests/fixtures/ia/*.json`) usadas no CI e em desenvolvimen
 
 **Documentação:** CONTRIBUTING.md; README.md · **Depende de:** 3.2
 
-### 3.5 Avaliar a leitura de recibos com recibos reais — 5 h
+### 3.5 Avaliar a leitura de recibos com recibos reais — 5 h · issue #24
 
 Juntar 10 recibos de lojas diferentes (sem dados pessoais: tapar NIF e cartão), escrever o resultado certo de cada um e um script que mede a precisão (total, número de artigos, preços). Melhorar o prompt com base nos erros.
 
@@ -304,7 +304,7 @@ Juntar 10 recibos de lojas diferentes (sem dados pessoais: tapar NIF e cartão),
 
 Uma app que se instala no telemóvel, abre depressa e está pronta a ser usada por outras famílias.
 
-### 4.1 PWA: instalar no telemóvel — 6 h
+### 4.1 PWA: instalar no telemóvel — 6 h · issue #25
 
 `manifest.webmanifest`, ícones, service worker com cache dos ficheiros da app (estratégia simples e documentada) e aviso quando há versão nova.
 
@@ -315,7 +315,7 @@ Uma app que se instala no telemóvel, abre depressa e está pronta a ser usada p
 
 **Documentação:** docs/DEPLOY.md; docs/ARQUITETURA.md · **Depende de:** 1.1
 
-### 4.2 Verificar o pipeline de publicação de ponta a ponta — 2 h
+### 4.2 Verificar o pipeline de publicação de ponta a ponta — 2 h · issue #26
 
 Confirmar com o Luis que `dev` publica em `/dev/` e `main` na raiz; acrescentar ao CI uma verificação de que o site publicado abre sem erros na consola.
 
@@ -325,7 +325,7 @@ Confirmar com o Luis que `dev` publica em `/dev/` e `main` na raiz; acrescentar 
 
 **Documentação:** docs/DEPLOY.md · **Depende de:** 1.1
 
-### 4.3 Privacidade e termos (RGPD) — 3 h
+### 4.3 Privacidade e termos (RGPD) — 3 h · issue #27
 
 Página de privacidade (que dados se guardam, onde, quanto tempo, como apagar a conta) e opção 'Apagar a minha conta e os dados'. Seguir o modelo do My Own City.
 
@@ -335,7 +335,7 @@ Página de privacidade (que dados se guardam, onde, quanto tempo, como apagar a 
 
 **Documentação:** docs/privacidade.md · **Depende de:** 2.4
 
-### 4.4 Ícone, nome e ecrã de arranque — 3 h
+### 4.4 Ícone, nome e ecrã de arranque — 3 h · issue #28
 
 Propor 2–3 ícones e um ecrã de arranque coerentes com as cores da app; o Luis escolhe.
 
@@ -345,7 +345,7 @@ Propor 2–3 ícones e um ecrã de arranque coerentes com as cores da app; o Lui
 
 **Documentação:** README.md · **Depende de:** 4.1
 
-### 4.5 Desempenho: Lighthouse ≥ 90 — 2 h
+### 4.5 Desempenho: Lighthouse ≥ 90 — 2 h · issue #29
 
 Servir as fontes a partir do próprio site, `preload` dos módulos principais, evitar redesenhos desnecessários.
 
@@ -359,7 +359,7 @@ Servir as fontes a partir do próprio site, `preload` dos módulos principais, e
 
 Tirar mais partido dos dados que a app já recolhe.
 
-### 5.1 Histórico de preços com gráfico e aviso de subida — 6 h
+### 5.1 Histórico de preços com gráfico e aviso de subida — 6 h · issue #30
 
 Na folha de um produto, gráfico dos preços por loja ao longo do tempo (SVG simples, sem biblioteca pesada) e aviso quando o último preço está >15% acima da média.
 
@@ -370,7 +370,7 @@ Na folha de um produto, gráfico dos preços por loja ao longo do tempo (SVG sim
 
 **Documentação:** README.md · **Depende de:** 1.3
 
-### 5.2 Lista pela ordem dos corredores da loja — 4 h
+### 5.2 Lista pela ordem dos corredores da loja — 4 h · issue #31
 
 Permitir ordenar as categorias por loja (ex.: no Lidl os frescos ficam no fim) e lembrar a ordem de cada loja.
 
@@ -380,7 +380,7 @@ Permitir ordenar as categorias por loja (ex.: no Lidl os frescos ficam no fim) e
 
 **Documentação:** docs/DADOS.md · **Depende de:** 2.4
 
-### 5.3 Básicos da semana num toque — 4 h
+### 5.3 Básicos da semana num toque — 4 h · issue #32
 
 Guardar um conjunto de produtos habituais (pão, leite, fruta…) e pô-los todos na lista com um botão.
 
@@ -390,7 +390,7 @@ Guardar um conjunto de produtos habituais (pão, leite, fruta…) e pô-los todo
 
 **Documentação:** README.md; docs/DADOS.md · **Depende de:** 2.4
 
-### 5.4 Partilhar a lista por WhatsApp — 2 h
+### 5.4 Partilhar a lista por WhatsApp — 2 h · issue #33
 
 Botão que gera o texto da lista (por categoria, com quantidades) e usa `navigator.share` ou o link do WhatsApp.
 
@@ -400,7 +400,7 @@ Botão que gera o texto da lista (por categoria, com quantidades) e usa `navigat
 
 **Documentação:** README.md · **Depende de:** 1.1
 
-### 5.5 Limites por categoria no orçamento — 4 h
+### 5.5 Limites por categoria no orçamento — 4 h · issue #34
 
 Definir limites opcionais por categoria (ex.: Limpeza 30 €) usando os itens dos recibos, com barra de progresso no Orçamento.
 
@@ -415,7 +415,7 @@ Definir limites opcionais por categoria (ex.: Limpeza 30 €) usando os itens do
 
 Deixar o projeto pronto para outra pessoa continuar.
 
-### 6.1 Manual do utilizador com capturas — 4 h
+### 6.1 Manual do utilizador com capturas — 4 h · issue #35
 
 `docs/MANUAL.md` em linguagem simples: instalar, entrar, convidar a família, lista, recibos, orçamento, refeições.
 
@@ -425,7 +425,7 @@ Deixar o projeto pronto para outra pessoa continuar.
 
 **Documentação:** docs/MANUAL.md · **Depende de:** 4.1
 
-### 6.2 Rever toda a documentação e lançar a versão 1.0.0 — 2 h
+### 6.2 Rever toda a documentação e lançar a versão 1.0.0 — 2 h · issue #36
 
 Atualizar ARQUITETURA, DADOS, DEPLOY e CHANGELOG; criar a tag `v1.0.0` e a Release no GitHub.
 
@@ -435,7 +435,7 @@ Atualizar ARQUITETURA, DADOS, DEPLOY e CHANGELOG; criar a tag `v1.0.0` e a Relea
 
 **Documentação:** CHANGELOG.md; docs/* · **Depende de:** 6.1
 
-### 6.3 Demonstração ao Luis e retrospetiva — 2 h
+### 6.3 Demonstração ao Luis e retrospetiva — 2 h · issue #37
 
 Apresentar a app e o código (15 min) e escrever `docs/RETROSPETIVA.md`: o que correu bem, o que correu mal, horas estimadas vs reais, o que fica por fazer.
 
