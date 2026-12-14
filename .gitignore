@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+.vscode/settings.json
+# Segredos: NUNCA vão para o repositório
+.env
+.env.*
+config.local.js
+supabase/.temp/

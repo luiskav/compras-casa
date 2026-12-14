@@ -1,0 +1,82 @@
+.ov {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet {
+  background: var(--bg);
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  border-radius: 18px 18px 0 0;
+  padding: 20px max(4vw, 16px) 24px;
+}
+.sheet .rw {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 3.6em 5.6em;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sheet .rw input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  justify-self: center;
+}
+.sheet .rw .in {
+  min-height: 40px;
+  padding: 0 8px;
+}
+.sheet .orig {
+  grid-column: 2/-1;
+  font-size: 13px;
+  color: var(--soft);
+  margin-top: -6px;
+}
+.spin {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--line);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: sp 1s linear infinite;
+  vertical-align: -3px;
+  margin-right: 8px;
+}
+@keyframes sp {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 8px 8px 18px;
+  border-radius: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 8px 24px #0005;
+  z-index: 30;
+  max-width: calc(100% - 24px);
+}
+.toast button {
+  min-height: 44px;
+  border: 0;
+  background: var(--sun);
+  color: #22260f;
+  border-radius: 9px;
+  padding: 0 14px;
+  font-weight: 600;
+  flex: none;
+}

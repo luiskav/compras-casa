@@ -1,0 +1,33 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  font-size: 13px;
+  color: var(--soft);
+  font-weight: 500;
+}
+td.r,
+th.r {
+  text-align: right;
+}
+.pt select {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0 6px;
+  max-width: 11em;
+}
+.cheap {
+  color: var(--blue);
+  font-weight: 500;
+}

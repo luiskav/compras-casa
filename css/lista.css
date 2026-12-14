@@ -1,0 +1,135 @@
+.add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.add .in {
+  min-height: 52px;
+  font-size: 17px;
+  flex: 1;
+  width: auto;
+}
+.add .btn {
+  flex: none;
+}
+.sec {
+  margin: 0 0 26px;
+}
+.sh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 8px;
+}
+.tile {
+  min-height: 88px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.tile small {
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  color: var(--soft);
+  font-weight: 400;
+}
+.tile.buy {
+  background: var(--tom);
+  border-color: var(--tom);
+  color: #fff;
+  box-shadow: 0 3px 0 #0002;
+}
+.tile.buy small {
+  color: #ffe6d2;
+}
+.tile small.q {
+  font-family: Rubik, sans-serif;
+  color: inherit;
+  opacity: 0.9;
+}
+.tile.got {
+  background: transparent;
+  border-style: dashed;
+  color: var(--soft);
+  text-decoration: line-through;
+}
+.tile.new {
+  border-style: dashed;
+  color: var(--blue);
+}
+.tile:active {
+  transform: scale(0.97);
+}
+.tile {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.est {
+  font-size: 15px;
+  color: var(--soft);
+}
+.est .num {
+  color: var(--ink);
+  font-weight: 500;
+}
+details.cat {
+  border-top: 1px solid var(--line);
+  padding: 4px 0;
+}
+details.cat summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+details.cat summary::after {
+  content: "+";
+  font-size: 22px;
+  color: var(--soft);
+}
+details.cat[open] summary::after {
+  content: "–";
+}
+details.cat .tiles {
+  padding: 4px 0 14px;
+}
+.empty {
+  padding: 18px 0;
+  color: var(--soft);
+}
+.cartbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cartbar > * {
+  flex: 1 1 150px;
+}
+.paybar {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
