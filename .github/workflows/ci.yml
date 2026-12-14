@@ -1,0 +1,35 @@
+# Verificações em cada Pull Request e em cada push no dev.
+# Sem segredos: este repositório não guarda nenhuma chave (ver docs/ACESSO_ESTAGIARIO.md).
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [dev]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+
+  # Depois de um push no dev com tudo verde, volta a publicar o site (o dev aparece em /dev/).
+  # Lança o pages.yml a partir do main, porque o ambiente github-pages só aceita o main.
+  publicar-dev:
+    needs: verificar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run pages.yml --ref main --repo "${{ github.repository }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
